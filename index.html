@@ -3919,6 +3919,15 @@ return Plotly;
   th,td { text-align:left; padding:8px 10px; border-bottom:1px solid #eee; }
   th { color:#6b7280; font-weight:600; }
   .hide { display:none; }
+  .infobox { background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:14px 18px;
+             margin-bottom:20px; font-size:13px; line-height:1.6; color:#1e3a5f; }
+  .infobox b { color:#1e40af; }
+  .infobox .row2 { display:flex; gap:24px; flex-wrap:wrap; margin-top:6px; }
+  .infobox .row2 > div { flex:1; min-width:220px; }
+  .interpret { font-size:12.5px; color:#475569; margin-top:10px; line-height:1.55;
+               background:#f8fafc; border-left:3px solid #2563eb; padding:8px 12px; border-radius:0 6px 6px 0; }
+  .interpret b { color:#334155; }
+
 </style>
 </head>
 <body>
@@ -3935,6 +3944,13 @@ return Plotly;
   <div id="page1">
     <h2>Forecast Explorer</h2>
     <div class="cap">Pick a part and compare the three forecasting methods.</div>
+    <div class="infobox">
+      <b>How to read this page.</b> Each method predicts weekly demand for the next 13 weeks; we compare the prediction to what actually happened.
+      <div class="row2">
+        <div><b>MAE (accuracy):</b> the average number of units the forecast was off by. Lower means the forecast is closer to reality.</div>
+        <div><b>Cost:</b> the money lost from forecast errors &mdash; either holding stock we did not need, or running out and losing a sale. Lower is better for the business.</div>
+      </div>
+    </div>
     <div class="row">
       <div class="col"><label>Part</label><select id="partSel" onchange="drawP1()"></select></div>
       <div class="col">
@@ -3942,10 +3958,10 @@ return Plotly;
         <div class="methods" id="methodBoxes"></div>
       </div>
     </div>
-    <div class="card"><h3>Forecast vs actual (13-week test window)</h3><div id="p1line"></div></div>
+    <div class="card"><h3>Forecast vs actual (13-week test window)</h3><div id="p1line"></div><div class="interpret"><b>For the business:</b> the black line is what customers actually ordered. A method whose dashed line sits <b>below</b> the black line would leave you short (missed sales); <b>above</b> means money tied up in stock you did not need.</div></div>
     <div class="row">
-      <div class="col"><div class="card"><h3>Accuracy (MAE) &mdash; lower is better</h3><div id="p1mae"></div></div></div>
-      <div class="col"><div class="card"><h3>Cost &mdash; lower is better</h3><div id="p1cost"></div></div></div>
+      <div class="col"><div class="card"><h3>Accuracy (MAE) &mdash; lower is better</h3><div id="p1mae"></div><div class="interpret"><b>Accuracy alone</b> tells you how close the forecast is, but not what the errors cost.</div></div></div>
+      <div class="col"><div class="card"><h3>Cost &mdash; lower is better</h3><div id="p1cost"></div><div class="interpret"><b>This is what matters to the owner:</b> the real money impact of the forecast errors. The cheapest method here is not always the most accurate one.</div></div></div>
     </div>
     <div class="row" id="p1metrics"></div>
   </div>
@@ -3954,10 +3970,17 @@ return Plotly;
   <div id="page2" class="hide">
     <h2>The Central Question</h2>
     <div class="cap">Is the most accurate method also the cheapest?</div>
+    <div class="infobox">
+      <b>Two ways to judge a forecast.</b>
+      <div class="row2">
+        <div><b>Accuracy (MAE):</b> how far off the prediction was, on average, in units.</div>
+        <div><b>Cost:</b> the money those errors cost, split into two kinds &mdash; <b>overage</b> (over-forecast &rarr; extra stock &rarr; holding cost) and <b>underage</b> (under-forecast &rarr; run out &rarr; stockout cost, i.e. delayed repairs and lost customers).</div>
+      </div>
+    </div>
     <div class="row" id="p2metrics"></div>
     <div class="row">
-      <div class="col"><div class="card"><h3>Accuracy by method (MAE)</h3><div id="p2mae"></div></div></div>
-      <div class="col"><div class="card"><h3>Cost by method (overage vs underage)</h3><div id="p2cost"></div></div></div>
+      <div class="col"><div class="card"><h3>Accuracy by method (MAE)</h3><div id="p2mae"></div><div class="interpret"><b>Ranking by accuracy</b> &mdash; which method predicts demand most closely.</div></div></div>
+      <div class="col"><div class="card"><h3>Cost by method (overage vs underage)</h3><div id="p2cost"></div><div class="interpret"><b>Notice the red (stockout) dominates.</b> For this warehouse, running out is far more costly than over-stocking &mdash; so avoiding shortages matters more to the bottom line than being perfectly accurate.</div></div></div>
     </div>
     <div class="card"><h3 id="p2distitle"></h3><div id="p2distable"></div></div>
     <div class="success" id="p2answer"></div>
